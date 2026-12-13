@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GradeGlow | Student Result System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-icon">✦</span><span>Grade<span class="brand-accent">Glow</span><small>STUDENT RESULT PORTAL</small></span></a>
+      <p class="nav-caption">MENU</p>
+      <button class="nav-link active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+      <button class="nav-link" data-page="students"><span>♙</span> Students</button>
+      <button class="nav-link" data-page="results"><span>▤</span> Results</button>
+      <button class="nav-link" data-page="report"><span>✧</span> Report card</button>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><span>💡</span><b>Little steps, big results.</b><p>Keep every student's progress moving forward.</p></div>
+        <div class="profile"><div class="profile-avatar">AD</div><div><b>Admin</b><small>Administrator</small></div><span class="online"></span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div><span class="breadcrumb">Workspace / </span><b id="pageName">Dashboard</b></div>
+        <div class="topbar-right"><span id="today"></span><button class="theme-btn" id="themeBtn" title="Toggle dark mode">☾</button><div class="top-avatar">AD</div></div>
+      </header>
+
+      <section class="page active-page" id="dashboardPage">
+        <div class="welcome-banner">
+          <div class="welcome-copy">
+            <span class="eyebrow">✦ YOUR ACADEMIC SPACE</span>
+            <h1>Make every mark<br><em>count.</em></h1>
+            <p>Welcome back! Here's your student performance at a glance.</p>
+            <button class="btn btn-light" data-open-form>＋ Add a student</button>
+          </div>
+          <div class="banner-art"><div class="sun"></div><div class="blob blob-a"></div><div class="blob blob-b"></div><div class="floating-note note-one">📚 <b>Learn</b></div><div class="floating-note note-two">⭐ <b>Shine</b></div><div class="banner-star">✦</div></div>
+        </div>
+
+        <div class="section-title"><div><span class="eyebrow purple">OVERVIEW</span><h2>Your dashboard</h2></div><span class="date-pill" id="datePill"></span></div>
+        <div class="stats">
+          <article class="stat stat-purple"><div class="stat-label">Total students <span>♙</span></div><strong id="totalCount">0</strong><small>Registered students</small></article>
+          <article class="stat stat-mint"><div class="stat-label">Passed students <span>✓</span></div><strong id="passCount">0</strong><small>Meeting pass criteria</small></article>
+          <article class="stat stat-peach"><div class="stat-label">Needs support <span>↗</span></div><strong id="failCount">0</strong><small>Students below criteria</small></article>
+          <article class="stat stat-blue"><div class="stat-label">Class average <span>％</span></div><strong><span id="average">0</span><i>%</i></strong><small>Overall percentage</small></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel performance-panel">
+            <div class="panel-heading"><div><h3>Recent student records</h3><p>A quick look at your latest entries.</p></div><button class="link-btn" data-go="students">View all →</button></div>
+            <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>ROLL NO.</th><th>PERCENTAGE</th><th>GRADE</th><th>STATUS</th></tr></thead><tbody id="recentBody"></tbody></table></div>
+          </section>
+          <section class="panel grade-panel">
+            <div class="panel-heading"><div><h3>Result snapshot</h3><p>Pass rate across your class</p></div><span class="sparkle">✦</span></div>
+            <div class="donut" id="donut"><div><b id="passRate">0%</b><small>PASS RATE</small></div></div>
+            <div class="legend"><span><i class="dot-pass"></i> Passed <b id="legendPass">0</b></span><span><i class="dot-fail"></i> Failed <b id="legendFail">0</b></span></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="studentsPage">
+        <div class="page-heading"><div><span class="eyebrow purple">STUDENT DIRECTORY</span><h2>All students</h2><p>Manage student details and subject marks.</p></div><button class="btn btn-primary" data-open-form>＋ Add student</button></div>
+        <section class="panel list-panel"><div class="toolbar"><div class="search">⌕ <input id="searchBox" placeholder="Search name or roll number..."></div><span id="recordCount">0 records</span></div>
+          <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>ROLL NO.</th><th>SEMESTER</th><th>TOTAL</th><th>PERCENTAGE</th><th>GRADE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="studentsBody"></tbody></table></div>
+        </section>
+      </section>
+
+      <section class="page" id="resultsPage">
+        <div class="page-heading"><div><span class="eyebrow purple">ACADEMIC PERFORMANCE</span><h2>Result register</h2><p>Marks, grades and pass/fail status in one place.</p></div></div>
+        <section class="panel list-panel"><div class="panel-heading"><div><h3>Subject-wise results</h3><p>Each subject is marked out of 100.</p></div></div><div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>MATHS</th><th>ENGLISH</th><th>PHYSICS</th><th>CHEMISTRY</th><th>COMPUTER</th><th>GRADE</th><th>STATUS</th></tr></thead><tbody id="resultsBody"></tbody></table></div></section>
+      </section>
+
+      <section class="page" id="reportPage">
+        <div class="page-heading"><div><span class="eyebrow purple">STUDENT ACHIEVEMENTS</span><h2>Report cards</h2><p>Choose a student to view and print their report.</p></div></div>
+        <section class="panel list-panel"><div class="search report-search">⌕ <input id="reportSearch" placeholder="Find a student..."></div><div class="report-grid" id="reportGrid"></div></section>
+      </section>
+      <footer>Made with <span>♥</span> for student success <b>GradeGlow · 2026</b></footer>
+    </main>
+  </div>
+
+  <div class="modal-overlay hidden" id="studentModal">
+    <div class="modal">
+      <div class="modal-heading"><div><span class="eyebrow purple">STUDENT DETAILS</span><h2 id="modalTitle">Add a student</h2><p>Fill in the details and enter marks for all five subjects.</p></div><button class="close" data-close>×</button></div>
+      <form id="studentForm">
+        <input type="hidden" id="editId">
+        <div class="form-grid">
+          <label>Student name<input id="name" required maxlength="80" placeholder="e.g. Aanya Sharma"></label>
+          <label>Roll number<input id="roll" required maxlength="25" placeholder="e.g. CSE024"></label>
+          <label class="wide">Class / semester<input id="semester" required maxlength="40" placeholder="e.g. B.Tech CSE · Semester 3"></label>
+        </div>
+        <div class="marks-title">SUBJECT MARKS <small>Maximum 100 marks per subject</small></div>
+        <div class="form-grid marks-grid">
+          <label>Mathematics<input type="number" id="maths" min="0" max="100" step="0.5" required></label>
+          <label>English<input type="number" id="english" min="0" max="100" step="0.5" required></label>
+          <label>Physics<input type="number" id="physics" min="0" max="100" step="0.5" required></label>
+          <label>Chemistry<input type="number" id="chemistry" min="0" max="100" step="0.5" required></label>
+          <label class="wide">Computer Science<input type="number" id="computer" min="0" max="100" step="0.5" required></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="btn btn-outline" data-close>Cancel</button><button type="submit" class="btn btn-primary" id="saveBtn">Save student →</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="reportModal">
+    <div class="modal report-modal"><div class="modal-heading"><div><span class="eyebrow purple">ACADEMIC REPORT</span><h2>Student report card</h2></div><button class="close" data-close>×</button></div><div id="reportContent"></div><div class="modal-actions no-print"><button class="btn btn-outline" data-close>Close</button><button class="btn btn-primary" id="printBtn">Print / Save PDF ↗</button></div></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
